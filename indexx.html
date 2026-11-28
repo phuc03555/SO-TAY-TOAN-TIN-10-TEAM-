@@ -1,0 +1,1527 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sổ Tay Toán - Tin 10 | Chương Trình GDPT Mới</title>
+
+  <!-- Google Fonts: Be Vietnam Pro & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- KaTeX CSS & JS -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+
+  <!-- Highlight.js (Atom One Light & Dark) -->
+  <link id="hljs-light" rel="stylesheet" href="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.9.0/build/styles/atom-one-light.min.css" />
+  <link id="hljs-dark" rel="stylesheet" href="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.9.0/build/styles/atom-one-dark.min.css" disabled />
+  <script src="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.9.0/build/highlight.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.9.0/build/languages/python.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.9.0/build/languages/xml.min.js"></script>
+
+  <style>
+    :root {
+      --bg-body: #f4f6fb;
+      --bg-surface: rgba(255, 255, 255, 0.85);
+      --bg-card: #ffffff;
+      --bg-code: #f8fafc;
+      --bg-pill: #e2e8f0;
+      --bg-pill-hover: #cbd5e1;
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+      --border-color: rgba(148, 163, 184, 0.28);
+      --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.04);
+      --shadow-md: 0 10px 25px -5px rgba(15, 23, 42, 0.07);
+      --accent-math: #2563eb;
+      --accent-math-soft: rgba(37, 99, 235, 0.12);
+      --accent-cs: #059669;
+      --accent-cs-soft: rgba(5, 150, 105, 0.12);
+      --accent-primary: #4f46e5;
+      --accent-primary-hover: #4338ca;
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+      --transition: all 0.22s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    [data-theme="dark"] {
+      --bg-body: #0b1120;
+      --bg-surface: rgba(15, 23, 42, 0.82);
+      --bg-card: #131c31;
+      --bg-code: #1e293b;
+      --bg-pill: #1e293b;
+      --bg-pill-hover: #334155;
+      --text-primary: #f1f5f9;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+      --border-color: rgba(148, 163, 184, 0.16);
+      --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.25);
+      --shadow-md: 0 12px 28px -6px rgba(0, 0, 0, 0.45);
+      --accent-math: #60a5fa;
+      --accent-math-soft: rgba(96, 165, 250, 0.15);
+      --accent-cs: #34d399;
+      --accent-cs-soft: rgba(52, 211, 153, 0.15);
+      --accent-primary: #6366f1;
+      --accent-primary-hover: #818cf8;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-body);
+      background-image:
+        radial-gradient(at 0% 0%, rgba(79, 70, 229, 0.08) 0px, transparent 50%),
+        radial-gradient(at 100% 0%, rgba(16, 185, 129, 0.07) 0px, transparent 50%);
+      color: var(--text-primary);
+      line-height: 1.6;
+      min-height: 100vh;
+      transition: background-color 0.3s ease, color 0.3s ease;
+    }
+
+    /* Sticky Glassmorphism Navbar */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      background: var(--bg-surface);
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .nav-container {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 0.9rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      text-decoration: none;
+      color: var(--text-primary);
+    }
+
+    .brand-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #4f46e5, #06b6d4);
+      display: grid;
+      place-items: center;
+      color: #fff;
+      font-weight: 700;
+      font-size: 1.15rem;
+      box-shadow: 0 4px 12px rgba(79, 70, 229, 0.3);
+      flex-shrink: 0;
+    }
+
+    .brand-text h1 {
+      font-size: 1.1rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+    }
+
+    .brand-text span {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      display: block;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+    }
+
+    .theme-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.55rem 0.9rem;
+      border-radius: 999px;
+      border: 1px solid var(--border-color);
+      background: var(--bg-card);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: var(--shadow-sm);
+      transition: var(--transition);
+    }
+
+    .theme-btn:hover {
+      border-color: var(--accent-primary);
+      transform: translateY(-1px);
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 1.5rem 1.25rem 4rem;
+    }
+
+    /* Control Panel */
+    .control-panel {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 1.25rem;
+      box-shadow: var(--shadow-md);
+      margin-bottom: 1.75rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .top-controls {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 1rem;
+      align-items: center;
+    }
+
+    .search-box {
+      position: relative;
+      width: 100%;
+    }
+
+    .search-box svg {
+      position: absolute;
+      left: 1rem;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 18px;
+      height: 18px;
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 0.78rem 2.6rem 0.78rem 2.75rem;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-color);
+      background: var(--bg-body);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 0.95rem;
+      outline: none;
+      transition: var(--transition);
+    }
+
+    .search-input:focus {
+      border-color: var(--accent-primary);
+      box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.16);
+    }
+
+    .clear-search {
+      position: absolute;
+      right: 0.75rem;
+      top: 50%;
+      transform: translateY(-50%);
+      border: none;
+      background: var(--bg-pill);
+      color: var(--text-secondary);
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      font-size: 0.8rem;
+      cursor: pointer;
+      display: none;
+      place-items: center;
+    }
+
+    .clear-search.visible {
+      display: grid;
+    }
+
+    .subject-tabs {
+      display: inline-flex;
+      background: var(--bg-body);
+      padding: 0.3rem;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-color);
+      gap: 0.25rem;
+    }
+
+    .subject-tab {
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 600;
+      padding: 0.5rem 1rem;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      transition: var(--transition);
+      white-space: nowrap;
+    }
+
+    .subject-tab.active {
+      background: var(--accent-primary);
+      color: #ffffff;
+      box-shadow: 0 2px 8px rgba(79, 70, 229, 0.35);
+    }
+
+    .topic-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      align-items: center;
+    }
+
+    .topic-pill {
+      border: 1px solid transparent;
+      background: var(--bg-pill);
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 500;
+      padding: 0.42rem 0.85rem;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .topic-pill:hover {
+      background: var(--bg-pill-hover);
+      color: var(--text-primary);
+    }
+
+    .topic-pill.active {
+      background: var(--accent-primary);
+      color: #ffffff;
+      font-weight: 600;
+    }
+
+    .stats-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      font-size: 0.83rem;
+      color: var(--text-muted);
+      padding: 0 0.25rem 0.9rem;
+    }
+
+    /* Bento Grid Layout */
+    .bento-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+      gap: 1.25rem;
+      align-items: start;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 1.35rem;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+      transition: var(--transition);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-md);
+      border-color: rgba(99, 102, 241, 0.4);
+    }
+
+    .card.span-wide {
+      grid-column: span 2;
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 0.75rem;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 0.28rem 0.68rem;
+      border-radius: 999px;
+      letter-spacing: 0.01em;
+    }
+
+    .badge-math {
+      background: var(--accent-math-soft);
+      color: var(--accent-math);
+    }
+
+    .badge-cs {
+      background: var(--accent-cs-soft);
+      color: var(--accent-cs);
+    }
+
+    .copy-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.38rem 0.75rem;
+      border-radius: 8px;
+      border: 1px solid var(--border-color);
+      background: var(--bg-body);
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition);
+      flex-shrink: 0;
+    }
+
+    .copy-btn:hover {
+      background: var(--accent-primary);
+      color: #ffffff;
+      border-color: var(--accent-primary);
+    }
+
+    .copy-btn.copied {
+      background: #10b981;
+      color: #ffffff;
+      border-color: #10b981;
+    }
+
+    .card-title {
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      line-height: 1.35;
+    }
+
+    .math-display-box {
+      background: var(--bg-code);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 1rem 1.1rem;
+      overflow-x: auto;
+      font-size: 1.02rem;
+    }
+
+    .math-display-box .katex-display {
+      margin: 0.35rem 0;
+    }
+
+    .code-wrapper {
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      border: 1px solid var(--border-color);
+      background: var(--bg-code);
+    }
+
+    .code-lang-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.4rem 0.85rem;
+      background: rgba(148, 163, 184, 0.12);
+      border-bottom: 1px solid var(--border-color);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      text-transform: uppercase;
+    }
+
+    pre {
+      margin: 0;
+      overflow-x: auto;
+    }
+
+    pre code.hljs {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.84rem;
+      line-height: 1.55;
+      padding: 0.95rem 1rem;
+      background: transparent;
+    }
+
+    .card-note {
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+      background: rgba(148, 163, 184, 0.08);
+      border-left: 3px solid var(--accent-primary);
+      padding: 0.65rem 0.85rem;
+      border-radius: 0 8px 8px 0;
+    }
+
+    .card-note strong {
+      color: var(--text-primary);
+    }
+
+    /* Empty State */
+    .empty-state {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 3.5rem 1.5rem;
+      background: var(--bg-card);
+      border: 1px dashed var(--border-color);
+      border-radius: var(--radius-lg);
+      color: var(--text-muted);
+    }
+
+    .empty-state h3 {
+      color: var(--text-primary);
+      margin-bottom: 0.4rem;
+    }
+
+    /* Toast Notification */
+    .toast-container {
+      position: fixed;
+      bottom: 1.5rem;
+      right: 1.5rem;
+      z-index: 999;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      pointer-events: none;
+    }
+
+    .toast {
+      background: #0f172a;
+      color: #f8fafc;
+      padding: 0.75rem 1.15rem;
+      border-radius: 12px;
+      font-size: 0.86rem;
+      font-weight: 500;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      animation: slideUp 0.25s ease forwards;
+    }
+
+    [data-theme="dark"] .toast {
+      background: #1e293b;
+      border-color: rgba(99, 102, 241, 0.4);
+    }
+
+    @keyframes slideUp {
+      from {
+        opacity: 0;
+        transform: translateY(14px) scale(0.96);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    /* Welcome Modal Overlay */
+    .welcome-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      background: rgba(15, 23, 42, 0.72);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      transition: opacity 0.3s ease, visibility 0.3s ease;
+    }
+
+    .welcome-overlay.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .welcome-modal {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 24px;
+      max-width: 520px;
+      width: 100%;
+      padding: 1.85rem;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.35);
+      text-align: center;
+      animation: slideUp 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+      max-height: 92vh;
+      overflow-y: auto;
+    }
+
+    .modal-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: var(--accent-math-soft);
+      color: var(--accent-math);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 0.35rem 0.85rem;
+      border-radius: 999px;
+      margin-bottom: 0.85rem;
+    }
+
+    .welcome-modal h2 {
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 0.25rem;
+    }
+
+    .welcome-school {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--accent-primary);
+      margin-bottom: 0.85rem;
+    }
+
+    .ai-note-box {
+      background: var(--bg-code);
+      border: 1px dashed var(--border-color);
+      border-radius: 12px;
+      padding: 0.6rem 0.9rem;
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+      margin-bottom: 1.15rem;
+    }
+
+    .team-box {
+      text-align: left;
+      background: var(--bg-body);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      padding: 1rem 1.15rem;
+      margin-bottom: 1.35rem;
+    }
+
+    .team-box-title {
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+      margin-bottom: 0.65rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .member-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.48rem;
+    }
+
+    .member-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--bg-card);
+      padding: 0.52rem 0.85rem;
+      border-radius: 10px;
+      border: 1px solid var(--border-color);
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .member-role {
+      font-size: 0.74rem;
+      font-weight: 600;
+      padding: 0.18rem 0.55rem;
+      border-radius: 6px;
+      background: var(--accent-cs-soft);
+      color: var(--accent-cs);
+    }
+
+    .ok-btn {
+      width: 100%;
+      padding: 0.85rem 1.25rem;
+      border: none;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #4f46e5, #2563eb);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 0.98rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 8px 20px -4px rgba(79, 70, 229, 0.45);
+      transition: var(--transition);
+    }
+
+    .ok-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 24px -4px rgba(79, 70, 229, 0.55);
+    }
+
+    /* Bookmark & Card Actions */
+    .card-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      flex-shrink: 0;
+    }
+
+    .bookmark-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      border: 1px solid var(--border-color);
+      background: var(--bg-body);
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .bookmark-btn:hover {
+      border-color: #f59e0b;
+      color: #f59e0b;
+    }
+
+    .bookmark-btn.saved {
+      background: rgba(245, 158, 11, 0.14);
+      border-color: #f59e0b;
+      color: #d97706;
+    }
+
+    .card.bookmarked {
+      border-color: rgba(245, 158, 11, 0.45);
+    }
+
+    /* Student Tip Tag */
+    .student-tip {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: #b45309;
+      background: rgba(245, 158, 11, 0.12);
+      padding: 0.3rem 0.7rem;
+      border-radius: 8px;
+      align-self: flex-start;
+    }
+
+    [data-theme="dark"] .student-tip {
+      color: #fbbf24;
+      background: rgba(245, 158, 11, 0.16);
+    }
+
+    /* Footer */
+    .app-footer {
+      max-width: 1240px;
+      margin: 2.5rem auto 0;
+      padding: 1.5rem 1.25rem 0;
+      border-top: 1px solid var(--border-color);
+      text-align: center;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+
+    /* Responsive Adjustments */
+    @media (max-width: 860px) {
+      .card.span-wide {
+        grid-column: span 1;
+      }
+      .top-controls {
+        grid-template-columns: 1fr;
+      }
+      .subject-tabs {
+        width: 100%;
+        justify-content: space-between;
+      }
+      .subject-tab {
+        flex: 1;
+        text-align: center;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .bento-grid {
+        grid-template-columns: 1fr;
+      }
+      .brand-text span {
+        display: none;
+      }
+      .btn-text-hide {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Welcome Modal Overlay (Bắt buộc bấm OK để vào trang) -->
+  <div id="welcomeOverlay" class="welcome-overlay" role="dialog" aria-modal="true" aria-labelledby="welcomeTitle">
+    <div class="welcome-modal">
+      <div class="modal-badge">📘 Dự án học tập môn Toán & Tin học 10</div>
+      <h2 id="welcomeTitle">Sổ Tay Toán - Tin 10</h2>
+      <p class="welcome-school">TEAM 7 — Lớp 10A3 • Trường THCS&amp;THPT Bình Sơn</p>
+
+      <div class="ai-note-box">
+        ✨ Sản phẩm có sự hỗ trợ của AI (<strong>Gemini 4 Carbon</strong>) trong việc chuẩn hóa công thức &amp; tối ưu giao diện.
+      </div>
+
+      <div class="team-box">
+        <div class="team-box-title">
+          <span>Thành viên thực hiện (5 thành viên)</span>
+          <span>10A3</span>
+        </div>
+        <ul class="member-list">
+          <li class="member-item">
+            <span>1. Phạm Tấn Phúc</span>
+            <span class="member-role">Nhóm trưởng / Code</span>
+          </li>
+          <li class="member-item">
+            <span>2. Danh Thị Nhi</span>
+            <span class="member-role">Nội dung Toán</span>
+          </li>
+          <li class="member-item">
+            <span>3. Trần Trung Tính</span>
+            <span class="member-role">Nội dung Tin</span>
+          </li>
+          <li class="member-item">
+            <span>4. Trần Đăng Khoa</span>
+            <span class="member-role">Kiểm thử &amp; Dữ liệu</span>
+          </li>
+          <li class="member-item">
+            <span>5. Trần Minh Khang</span>
+            <span class="member-role">Thiết kế &amp; Trình bày</span>
+          </li>
+        </ul>
+      </div>
+
+      <button id="enterAppBtn" class="ok-btn" type="button">
+        OK — Bắt đầu tra cứu
+      </button>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header class="navbar">
+    <div class="nav-container">
+      <a href="#" class="brand">
+        <div class="brand-icon">∑_</div>
+        <div class="brand-text">
+          <h1>Sổ Tay Toán - Tin 10</h1>
+          <span>Lớp 10A3 — Trường THCS&amp;THPT Bình Sơn</span>
+        </div>
+      </a>
+      <div class="nav-actions">
+        <button id="openTeamBtn" class="theme-btn" type="button" title="Xem thông tin nhóm thực hiện">
+          <span>👥</span>
+          <span class="btn-text-hide">Team 7</span>
+        </button>
+        <button id="themeToggle" class="theme-btn" type="button" aria-label="Chuyển đổi giao diện Sáng / Tối">
+          <span id="themeIcon">🌙</span>
+          <span id="themeLabel" class="btn-text-hide">Chế độ tối</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="container">
+    <!-- Filter & Search Controls -->
+    <section class="control-panel" aria-label="Bộ lọc và tìm kiếm">
+      <div class="top-controls">
+        <div class="search-box">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input
+            type="text"
+            id="searchInput"
+            class="search-input"
+            placeholder="Tìm công thức, định lý, hàm Python, thẻ HTML (VD: cosin, vectơ, list, def)..."
+            autocomplete="off"
+          />
+          <button id="clearSearch" class="clear-search" title="Xóa từ khóa">✕</button>
+        </div>
+
+        <div class="subject-tabs" role="tablist">
+          <button class="subject-tab active" data-subject="all">Tất cả</button>
+          <button class="subject-tab" data-subject="math">Toán 10</button>
+          <button class="subject-tab" data-subject="cs">Tin 10</button>
+          <button class="subject-tab" data-subject="saved">⭐ Đã lưu (<span id="savedCount">0</span>)</button>
+        </div>
+      </div>
+
+      <div id="topicPills" class="topic-pills"></div>
+    </section>
+
+    <div class="stats-bar">
+      <span id="resultCount">Đang tải dữ liệu...</span>
+      <span>Mẹo: Bấm <strong>☆</strong> để đánh dấu công thức cần ôn trước giờ kiểm tra</span>
+    </div>
+
+    <!-- Bento Grid Cards -->
+    <section id="cardsGrid" class="bento-grid" aria-live="polite"></section>
+
+    <!-- Footer -->
+    <footer class="app-footer">
+      <div><strong>Sổ Tay Toán - Tin 10</strong> • Thực hiện bởi <strong>TEAM 7 (Lớp 10A3 — Trường THCS&amp;THPT Bình Sơn)</strong></div>
+      <div>Tổng hợp kiến thức trọng tâm chương trình GDPT mới — Chúc các bạn lớp 10A3 ôn thi thật tốt! 🚀</div>
+    </footer>
+  </main>
+
+  <!-- Toast Container -->
+  <div id="toastContainer" class="toast-container"></div>
+
+  <script>
+    /**
+     * CƠ SỞ DỮ LIỆU CÔNG THỨC TOÁN 10 & MÃ NGUỒN TIN HỌC 10
+     */
+    const KNOWLEDGE_BASE = [
+      // ==================== TOÁN 10 ====================
+      {
+        id: "math-set-ops",
+        subject: "math",
+        topic: "Mệnh đề & Tập hợp",
+        title: "Các phép toán trên tập hợp & Tập số chuẩn",
+        tip: "Hay nhầm dấu ngoặc tròn ( ) và ngoặc vuông [ ] khi biểu diễn khoảng, đoạn trên trục số!",
+        formulaDisplay: `
+          $$\\begin{aligned}
+          A \\cap B &= \\{x \\mid x \\in A \\text{ và } x \\in B\\} \\\\
+          A \\cup B &= \\{x \\mid x \\in A \\text{ hoặc } x \\in B\\} \\\\
+          A \\setminus B &= \\{x \\mid x \\in A \\text{ và } x \\notin B\\}, \\quad C_E A = E \\setminus A \\ (A \\subset E)
+          \\end{aligned}$$
+          $$\\mathbb{N}^* \\subset \\mathbb{N} \\subset \\mathbb{Z} \\subset \\mathbb{Q} \\subset \\mathbb{R}$$
+        `,
+        copyText: "A \\cap B = \\{x \\mid x \\in A \\text{ và } x \\in B\\}; A \\cup B = \\{x \\mid x \\in A \\text{ hoặc } x \\in B\\}; A \\setminus B = \\{x \\mid x \\in A \\text{ và } x \\notin B\\}",
+        note: "<strong>Lưu ý:</strong> Ký hiệu $C_E A$ chỉ dùng khi $A$ là tập con của $E$ ($A \\subset E$). Số phần tử của hợp: $n(A \\cup B) = n(A) + n(B) - n(A \\cap B)$."
+      },
+      {
+        id: "math-ineq-system",
+        subject: "math",
+        topic: "Bất phương trình bậc nhất hai ẩn",
+        title: "Miền nghiệm bất phương trình & Hệ BPT bậc nhất hai ẩn",
+        tip: "Mẹo thử nhanh: Nếu đường thẳng không đi qua gốc O(0;0), thay ngay x=0, y=0 cho dễ tính!",
+        formulaDisplay: `
+          $$ax + by + c < 0 \\quad (\\text{hoặc } \\le, >, \\ge), \\quad a^2 + b^2 \\ne 0$$
+        `,
+        copyText: "ax + by + c < 0 (a^2 + b^2 != 0)",
+        note: "<strong>Quy tắc xác định miền nghiệm:</strong> Vẽ đường thẳng $d: ax + by + c = 0$. Lấy điểm $M_0(x_0; y_0) \\notin d$, thay vào $ax_0 + by_0 + c$. Nếu đúng thì nửa mặt phẳng chứa $M_0$ là miền nghiệm (lấy cả bờ $d$ nếu có dấu $\\le$ hoặc $\\ge$)."
+      },
+      {
+        id: "math-trig-values",
+        subject: "math",
+        topic: "Hệ thức lượng trong tam giác",
+        title: "Giá trị lượng giác hai góc bù nhau & Hệ thức cơ bản",
+        tip: "Mẹo nhớ nhanh: \"Sin bù\" — hai góc bù nhau thì sin bằng nhau, còn cos, tan, cot đều đổi dấu!",
+        formulaDisplay: `
+          $$\\begin{aligned}
+          \\sin(180^\\circ - \\alpha) &= \\sin\\alpha & \\cos(180^\\circ - \\alpha) &= -\\cos\\alpha \\\\
+          \\tan(180^\\circ - \\alpha) &= -\\tan\\alpha & \\cot(180^\\circ - \\alpha) &= -\\cot\\alpha
+          \\end{aligned}$$
+          $$\\sin^2\\alpha + \\cos^2\\alpha = 1; \\quad 1 + \\tan^2\\alpha = \\frac{1}{\\cos^2\\alpha} \\ (\\alpha \\ne 90^\\circ)$$
+        `,
+        copyText: "\\sin(180^\\circ - \\alpha) = \\sin\\alpha; \\cos(180^\\circ - \\alpha) = -\\cos\\alpha; \\sin^2\\alpha + \\cos^2\\alpha = 1",
+        note: "Với $0^\\circ \\le \\alpha \\le 180^\\circ$, luôn có $0 \\le \\sin\\alpha \\le 1$ và $-1 \\le \\cos\\alpha \\le 1$. Khi $\\alpha$ tù ($90^\\circ < \\alpha < 180^\\circ$), $\\cos\\alpha < 0$."
+      },
+      {
+        id: "math-triangle-laws",
+        subject: "math",
+        topic: "Hệ thức lượng trong tam giác",
+        title: "Định lí Côsin, Định lí Sin & Công thức diện tích tam giác",
+        tip: "Biết 3 cạnh dùng công thức Heron để tính diện tích cực nhanh, sau đó suy ra R và r!",
+        spanWide: true,
+        formulaDisplay: `
+          $$a^2 = b^2 + c^2 - 2bc\\cos A \\implies \\cos A = \\frac{b^2 + c^2 - a^2}{2bc}$$
+          $$\\frac{a}{\\sin A} = \\frac{b}{\\sin B} = \\frac{c}{\\sin C} = 2R$$
+          $$S = \\frac{1}{2}a h_a = \\frac{1}{2}ab\\sin C = \\frac{abc}{4R} = pr = \\sqrt{p(p-a)(p-b)(p-c)}$$
+        `,
+        copyText: "a^2 = b^2 + c^2 - 2bc\\cos A; \\frac{a}{\\sin A} = \\frac{b}{\\sin B} = \\frac{c}{\\sin C} = 2R; S = \\sqrt{p(p-a)(p-b)(p-c)}",
+        note: "Trong đó $R$ là bán kính đường tròn ngoại tiếp, $r$ là bán kính đường tròn nội tiếp, và $p = \\frac{a+b+c}{2}$ là nửa chu vi tam giác $ABC$."
+      },
+      {
+        id: "math-vector-ops",
+        subject: "math",
+        topic: "Vectơ",
+        title: "Quy tắc cộng, trừ vectơ, trung điểm & trọng tâm",
+        tip: "Hay nhầm quy tắc trừ: OA - OB = BA (lấy điểm sau trừ điểm trước, ngược chiều AB)!",
+        formulaDisplay: `
+          $$\\begin{aligned}
+          \\overrightarrow{AB} + \\overrightarrow{BC} &= \\overrightarrow{AC} \\quad (\\text{Quy tắc ba điểm}) \\\\
+          \\overrightarrow{AB} + \\overrightarrow{AD} &= \\overrightarrow{AC} \\quad (ABCD \\text{ là hình bình hành}) \\\\
+          \\overrightarrow{OA} - \\overrightarrow{OB} &= \\overrightarrow{BA} \\quad (\\text{Quy tắc hiệu})
+          \\end{aligned}$$
+          $$\\begin{cases}
+          \\overrightarrow{IA} + \\overrightarrow{IB} = \\vec{0} \\iff I \\text{ là trung điểm } AB \\\\
+          \\overrightarrow{GA} + \\overrightarrow{GB} + \\overrightarrow{GC} = \\vec{0} \\iff G \\text{ là trọng tâm } \\triangle ABC
+          \\end{cases}$$
+        `,
+        copyText: "\\overrightarrow{AB} + \\overrightarrow{BC} = \\overrightarrow{AC}; \\overrightarrow{OA} - \\overrightarrow{OB} = \\overrightarrow{BA}; \\overrightarrow{GA} + \\overrightarrow{GB} + \\overrightarrow{GC} = \\vec{0}",
+        note: "<strong>Hệ thức mở rộng:</strong> Với điểm $M$ bất kì, $\\overrightarrow{MA} + \\overrightarrow{MB} = 2\\overrightarrow{MI}$ và $\\overrightarrow{MA} + \\overrightarrow{MB} + \\overrightarrow{MC} = 3\\overrightarrow{MG}$."
+      },
+      {
+        id: "math-dot-product",
+        subject: "math",
+        topic: "Vectơ",
+        title: "Tích vô hướng của hai vectơ & Biểu thức tọa độ",
+        tip: "Lưu ý khi làm bài kiểm tra: Hai vectơ vuông góc khi và chỉ khi tích vô hướng bằng số 0!",
+        formulaDisplay: `
+          $$\\vec{a} \\cdot \\vec{b} = |\\vec{a}| \\cdot |\\vec{b}| \\cdot \\cos(\\vec{a}, \\vec{b})$$
+          $$\\vec{a} \\cdot \\vec{b} = x_1x_2 + y_1y_2 \\quad \\text{với } \\vec{a}=(x_1; y_1), \\ \\vec{b}=(x_2; y_2)$$
+          $$\\vec{a} \\perp \\vec{b} \\iff \\vec{a} \\cdot \\vec{b} = 0 \\iff x_1x_2 + y_1y_2 = 0$$
+        `,
+        copyText: "\\vec{a} \\cdot \\vec{b} = |\\vec{a}| \\cdot |\\vec{b}| \\cdot \\cos(\\vec{a}, \\vec{b}) = x_1x_2 + y_1y_2",
+        note: "<strong>Lưu ý:</strong> Tích vô hướng của hai vectơ là một <strong>số thực</strong>, không phải là một vectơ. Bình phương vô hướng: $\\vec{a}^2 = |\\vec{a}|^2$."
+      },
+      {
+        id: "math-quadratic",
+        subject: "math",
+        topic: "Hàm số bậc hai & Dấu tam thức",
+        title: "Đỉnh Parabol & Định lí về dấu tam thức bậc hai",
+        tip: "Thần chú xét dấu khi có 2 nghiệm phân biệt: \"Trong trái (dấu a), ngoài cùng (dấu a)\"!",
+        spanWide: true,
+        formulaDisplay: `
+          $$y = ax^2 + bx + c \\ (a \\ne 0) \\implies \\text{Đỉnh } I\\left(-\\frac{b}{2a}; -\\frac{\\Delta}{4a}\\right), \\ \\text{Trục đối xứng } x = -\\frac{b}{2a}$$
+          $$f(x) = ax^2 + bx + c \\ (a \\ne 0), \\ \\Delta = b^2 - 4ac:$$
+          $$\\begin{cases}
+          \\Delta < 0 \\implies a \\cdot f(x) > 0, \\ \\forall x \\in \\mathbb{R} \\\\
+          \\Delta = 0 \\implies a \\cdot f(x) > 0, \\ \\forall x \\ne -\\frac{b}{2a} \\\\
+          \\Delta > 0 \\ (x_1 < x_2) \\implies \\text{Trong trái dấu } a, \\text{ ngoài cùng dấu } a
+          \\end{cases}$$
+        `,
+        copyText: "I(-\\frac{b}{2a}; -\\frac{\\Delta}{4a}); \\Delta = b^2 - 4ac",
+        note: "<strong>Điều kiện bất phương trình nghiệm đúng với mọi $x \\in \\mathbb{R}$:</strong> $ax^2 + bx + c > 0 \\ (\\forall x \\in \\mathbb{R}) \\iff \\begin{cases} a > 0 \\\\ \\Delta < 0 \\end{cases}$."
+      },
+      {
+        id: "math-combinatorics",
+        subject: "math",
+        topic: "Đại số tổ hợp & Xác suất",
+        title: "Hoán vị, Chỉnh hợp, Tổ hợp & Nhị thức Newton",
+        tip: "Mẹo bấm máy tính: n! dùng phím x!, Chỉnh hợp bấm nPr, Tổ hợp bấm nCr!",
+        spanWide: true,
+        formulaDisplay: `
+          $$P_n = n! = 1 \\cdot 2 \\cdots n; \\qquad A_n^k = \\frac{n!}{(n-k)!} \\ (1 \\le k \\le n); \\qquad C_n^k = \\frac{n!}{k!(n-k)!} \\ (0 \\le k \\le n)$$
+          $$(a + b)^4 = a^4 + 4a^3b + 6a^2b^2 + 4ab^3 + b^4$$
+          $$(a + b)^5 = a^5 + 5a^4b + 10a^3b^2 + 10a^2b^3 + 5ab^4 + b^5$$
+        `,
+        copyText: "P_n = n!; A_n^k = \\frac{n!}{(n-k)!}; C_n^k = \\frac{n!}{k!(n-k)!}",
+        note: "<strong>Phân biệt nhanh:</strong> Chọn $k$ phần tử từ $n$ phần tử: có sắp thứ tự dùng <strong>Chỉnh hợp</strong> ($A_n^k$), không phân biệt thứ tự dùng <strong>Tổ hợp</strong> ($C_n^k$). Xác suất cổ điển: $P(A) = \\frac{n(A)}{n(\\Omega)}$."
+      },
+      {
+        id: "math-coord-line-circle",
+        subject: "math",
+        topic: "Phương pháp tọa độ trong mặt phẳng",
+        title: "Phương trình đường thẳng, Khoảng cách & Đường tròn",
+        tip: "Hay nhầm khi tìm tâm đường tròn dạng khai triển: Phải chia hệ số của x, y cho -2 nhé!",
+        spanWide: true,
+        formulaDisplay: `
+          $$\\Delta: ax + by + c = 0 \\ (\\vec{n}=(a;b)) \\quad \\text{hoặc} \\quad \\begin{cases} x = x_0 + u_1 t \\\\ y = y_0 + u_2 t \\end{cases} \\ (\\vec{u}=(u_1;u_2))$$
+          $$d(M_0, \\Delta) = \\frac{|ax_0 + by_0 + c|}{\\sqrt{a^2 + b^2}}; \\qquad \\cos(\\Delta_1, \\Delta_2) = \\frac{|a_1a_2 + b_1b_2|}{\\sqrt{a_1^2+b_1^2}\\sqrt{a_2^2+b_2^2}}$$
+          $$(C): (x - a)^2 + (y - b)^2 = R^2 \\iff x^2 + y^2 - 2ax - 2by + c = 0 \\ (a^2 + b^2 - c > 0)$$
+        `,
+        copyText: "d(M_0, \\Delta) = \\frac{|ax_0 + by_0 + c|}{\\sqrt{a^2 + b^2}}; (x - a)^2 + (y - b)^2 = R^2",
+        note: "<strong>Chuyển đổi vectơ:</strong> Nếu đường thẳng có VTPT $\\vec{n} = (a; b)$ thì có VTCP $\\vec{u} = (-b; a)$ hoặc $(b; -a)$. Tâm đường tròn $I(a; b)$, bán kính $R = \\sqrt{a^2 + b^2 - c}$."
+      },
+      {
+        id: "math-conics",
+        subject: "math",
+        topic: "Phương pháp tọa độ trong mặt phẳng",
+        title: "Phương trình chính tắc Ba đường Conic (Elip, Hypebol, Parabol)",
+        tip: "Phân biệt c²: Elip dấu trừ (c² = a² - b²), Hypebol dấu cộng (c² = a² + b²)!",
+        formulaDisplay: `
+          $$\\begin{aligned}
+          \\text{Elip } (E): &\\quad \\frac{x^2}{a^2} + \\frac{y^2}{b^2} = 1 \\quad (a > b > 0, \\ c^2 = a^2 - b^2) \\\\
+          \\text{Hypebol } (H): &\\quad \\frac{x^2}{a^2} - \\frac{y^2}{b^2} = 1 \\quad (a, b > 0, \\ c^2 = a^2 + b^2) \\\\
+          \\text{Parabol } (P): &\\quad y^2 = 2px \\quad (p > 0, \\ \\text{Tiêu điểm } F\\left(\\frac{p}{2}; 0\\right))
+          \\end{aligned}$$
+        `,
+        copyText: "\\frac{x^2}{a^2} + \\frac{y^2}{b^2} = 1; \\frac{x^2}{a^2} - \\frac{y^2}{b^2} = 1; y^2 = 2px",
+        note: "Tiêu cự của Elip và Hypebol đều là $F_1F_2 = 2c$. Đường chuẩn của Parabol $(P)$ là $x = -\\frac{p}{2}$."
+      },
+
+      // ==================== TIN HỌC 10 ====================
+      {
+        id: "cs-data-units",
+        subject: "cs",
+        topic: "Thông tin & Biểu diễn dữ liệu",
+        title: "Đơn vị đo lượng thông tin & Chuyển đổi cơ số",
+        tip: "Hay nhầm trong đề trắc nghiệm: 1 Byte = 8 bit (chữ B hoa là Byte, b thường là bit)!",
+        formulaDisplay: `
+          $$1\\text{ Byte (B)} = 8\\text{ bit}$$
+          $$1\\text{ KB} = 2^{10}\\text{ B} = 1024\\text{ B}; \\quad 1\\text{ MB} = 2^{10}\\text{ KB}; \\quad 1\\text{ GB} = 2^{10}\\text{ MB}; \\quad 1\\text{ TB} = 2^{10}\\text{ GB}$$
+          $$13_{10} = 1 \\cdot 2^3 + 1 \\cdot 2^2 + 0 \\cdot 2^1 + 1 \\cdot 2^0 = 1101_2$$
+        `,
+        copyText: "1 Byte = 8 bit; 1 KB = 1024 B; 1 MB = 1024 KB; 1 GB = 1024 MB",
+        note: "<strong>Quy tắc đổi thập phân sang nhị phân:</strong> Chia liên tiếp số nguyên cho $2$ và viết ngược các số dư từ dưới lên trên."
+      },
+      {
+        id: "cs-python-io",
+        subject: "cs",
+        topic: "Python Cơ bản & Nhập xuất",
+        title: "Biến, Kiểu dữ liệu & Nhập xuất chuẩn trong Python",
+        tip: "Lỗi kinh điển khi làm thực hành: Quên ép kiểu int() hoặc float() cho hàm input()!",
+        lang: "python",
+        code: `# Nhập dữ liệu từ bàn phím và ép kiểu
+ten = input("Nhập họ tên: ")
+tuoi = int(input("Nhập tuổi: "))
+diem_tb = float(input("Nhập điểm TB: "))
+
+# Phép chia lấy nguyên (//), chia lấy dư (%), lũy thừa (**)
+a, b = 17, 5
+print("Chia nguyên:", a // b)   # 3
+print("Chia dư:", a % b)        # 2
+print("Lũy thừa:", 2 ** 10)     # 1024
+print(f"Học sinh {ten}, {tuoi} tuổi, ĐTB: {diem_tb:.2f}")`,
+        copyText: `ten = input("Nhập họ tên: ")\ntuoi = int(input("Nhập tuổi: "))\ndiem_tb = float(input("Nhập điểm TB: "))\nprint(f"Học sinh {ten}, {tuoi} tuổi, ĐTB: {diem_tb:.2f}")`,
+        note: "Hàm <code>input()</code> luôn trả về kiểu chuỗi (<code>str</code>). Muốn tính toán số học bắt buộc phải bọc trong <code>int()</code> hoặc <code>float()</code>."
+      },
+      {
+        id: "cs-python-branch-loop",
+        subject: "cs",
+        topic: "Cấu trúc rẽ nhánh & Vòng lặp",
+        title: "Cấu trúc rẽ nhánh if-elif-else & Vòng lặp for / while",
+        tip: "Lưu ý range(a, b) chỉ chạy từ a đến b - 1, không lấy giá trị b!",
+        lang: "python",
+        spanWide: true,
+        code: `# 1. Rẽ nhánh kiểm tra số nguyên tố
+n = int(input("Nhập số nguyên dương n: "))
+if n < 2:
+    print(f"{n} không phải số nguyên tố")
+else:
+    la_snt = True
+    for i in range(2, int(n ** 0.5) + 1):
+        if n % i == 0:
+            la_snt = False
+            break
+    print(f"{n} là số nguyên tố" if la_snt else f"{n} là hợp số")
+
+# 2. Vòng lặp while tính tổng các chữ số
+tong = 0
+temp = n
+while temp > 0:
+    tong += temp % 10
+    temp //= 10
+print("Tổng các chữ số:", tong)`,
+        copyText: `n = int(input("Nhập số nguyên dương n: "))\nif n < 2:\n    print(f"{n} không phải số nguyên tố")\nelse:\n    la_snt = True\n    for i in range(2, int(n ** 0.5) + 1):\n        if n % i == 0:\n            la_snt = False\n            break\n    print(f"{n} là số nguyên tố" if la_snt else f"{n} là hợp số")`,
+        note: "<strong>Lưu ý thụt lề (Indentation):</strong> Python dùng khoảng trắng đầu dòng (chuẩn 4 dấu cách) để phân chia khối lệnh thay cho dấu ngoặc nhọn <code>{}</code>."
+      },
+      {
+        id: "cs-python-list-str",
+        subject: "cs",
+        topic: "Danh sách (List) & Xâu kí tự (String)",
+        title: "Thao tác trên Danh sách (List) và Xâu kí tự (String)",
+        tip: "Phân biệt rõ: List cho phép sửa trực tiếp phần tử (ds[0] = 9), còn String thì không!",
+        lang: "python",
+        spanWide: true,
+        code: `# Danh sách (List) - Có thể thay đổi phần tử (Mutable)
+ds = [7.5, 8.0, 9.5, 6.5]
+ds.append(10.0)             # Thêm vào cuối danh sách
+ds.insert(1, 8.5)           # Chèn 8.5 vào chỉ số 1
+ds.remove(6.5)              # Xóa phần tử có giá trị 6.5
+print("Độ dài:", len(ds), "| Lớn nhất:", max(ds), "| Tổng:", sum(ds))
+
+# Xâu kí tự (String) - Bất biến (Immutable)
+s = "  Tin hoc 10 THPT  "
+s_clean = s.strip()         # Xóa khoảng trắng thừa hai đầu
+tu = s_clean.split()        # Tách thành list các từ: ['Tin', 'hoc', '10', 'THPT']
+ket_noi = "-".join(tu)      # Nối lại: 'Tin-hoc-10-THPT'
+print(ket_noi.upper())      # Viết hoa toàn bộ`,
+        copyText: `ds = [7.5, 8.0, 9.5, 6.5]\nds.append(10.0)\nds.insert(1, 8.5)\nds.remove(6.5)\nprint(len(ds), max(ds), sum(ds))`,
+        note: "Chỉ số (index) trong Python bắt đầu từ <code>0</code>. Chỉ số âm <code>-1</code> truy cập phần tử cuối cùng của List hoặc String."
+      },
+      {
+        id: "cs-python-func",
+        subject: "cs",
+        topic: "Hàm (Function) trong Python",
+        title: "Xây dựng Hàm tự định nghĩa & Phạm vi biến",
+        tip: "Nhớ dùng từ khóa return để trả về kết quả thay vì chỉ dùng print() bên trong hàm!",
+        lang: "python",
+        code: `def ucln(a, b):
+    """Tìm ước chung lớn nhất bằng thuật toán Euclid"""
+    while b != 0:
+        a, b = b, a % b
+    return a
+
+def bcnn(a, b):
+    return (a * b) // ucln(a, b)
+
+print("UCLN(24, 36) =", ucln(24, 36))  # 12
+print("BCNN(24, 36) =", bcnn(24, 36))  # 72`,
+        copyText: `def ucln(a, b):\n    while b != 0:\n        a, b = b, a % b\n    return a\n\ndef bcnn(a, b):\n    return (a * b) // ucln(a, b)`,
+        note: "Biến khai báo bên trong hàm là <strong>biến cục bộ</strong> (local). Muốn sửa đổi biến toàn cục bên trong hàm cần khai báo từ khóa <code>global</code>."
+      },
+      {
+        id: "cs-html-basic",
+        subject: "cs",
+        topic: "Thiết kế Web cơ bản (HTML)",
+        title: "Cấu trúc chuẩn trang HTML5 & Các thẻ định dạng thông dụng",
+        tip: "Luôn lưu tệp với phần mở rộng .html và khai báo UTF-8 để không bị lỗi dấu tiếng Việt!",
+        lang: "html",
+        code: `<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title>Trang Web Tin Học 10</title>
+</head>
+<body>
+  <h1>Tiêu đề chính của trang</h1>
+  <p>Đoạn văn bản có chữ <strong>in đậm</strong> và <em>in nghiêng</em>.</p>
+  <a href="https://example.com" target="_blank">Liên kết mở tab mới</a>
+  <ul>
+    <li>Mục danh sách không thứ tự 1</li>
+    <li>Mục danh sách không thứ tự 2</li>
+  </ul>
+</body>
+</html>`,
+        copyText: `<!DOCTYPE html>\n<html lang="vi">\n<head>\n  <meta charset="UTF-8">\n  <title>Trang Web Tin Học 10</title>\n</head>\n<body>\n  <h1>Tiêu đề chính</h1>\n  <p>Nội dung trang web.</p>\n</body>\n</html>`,
+        note: "Thẻ <code>&lt;meta charset=\"UTF-8\"&gt;</code> là bắt buộc để trình duyệt hiển thị đúng tiếng Việt có dấu mà không bị lỗi font."
+      }
+    ];
+
+    // State Management
+    let currentSubject = "all";
+    let currentTopic = "all";
+    let searchQuery = "";
+    let savedIds = [];
+
+    try {
+      savedIds = JSON.parse(localStorage.getItem("sotay-saved-ids") || "[]");
+    } catch (e) {
+      savedIds = [];
+    }
+
+    // DOM Elements
+    const welcomeOverlay = document.getElementById("welcomeOverlay");
+    const enterAppBtn = document.getElementById("enterAppBtn");
+    const openTeamBtn = document.getElementById("openTeamBtn");
+    const cardsGrid = document.getElementById("cardsGrid");
+    const topicPills = document.getElementById("topicPills");
+    const searchInput = document.getElementById("searchInput");
+    const clearSearch = document.getElementById("clearSearch");
+    const resultCount = document.getElementById("resultCount");
+    const savedCountEl = document.getElementById("savedCount");
+    const subjectTabs = document.querySelectorAll(".subject-tab");
+    const themeToggle = document.getElementById("themeToggle");
+    const themeIcon = document.getElementById("themeIcon");
+    const themeLabel = document.getElementById("themeLabel");
+    const hljsLight = document.getElementById("hljs-light");
+    const hljsDark = document.getElementById("hljs-dark");
+    const toastContainer = document.getElementById("toastContainer");
+
+    // Welcome Modal Logic
+    enterAppBtn.addEventListener("click", () => {
+      welcomeOverlay.classList.add("hidden");
+      showToast("Chào mừng bạn đến với Sổ Tay Toán - Tin 10 (Team 7)!");
+    });
+
+    openTeamBtn.addEventListener("click", () => {
+      welcomeOverlay.classList.remove("hidden");
+    });
+
+    // Update Saved Counter
+    function updateSavedCounter() {
+      savedCountEl.textContent = savedIds.length;
+    }
+
+    // Toggle Bookmark
+    function toggleBookmark(id, title) {
+      const idx = savedIds.indexOf(id);
+      if (idx === -1) {
+        savedIds.push(id);
+        showToast(`Đã lưu vào mục ôn tập: ${title}`);
+      } else {
+        savedIds.splice(idx, 1);
+        showToast(`Đã bỏ lưu: ${title}`);
+      }
+      try {
+        localStorage.setItem("sotay-saved-ids", JSON.stringify(savedIds));
+      } catch (e) {}
+      updateSavedCounter();
+      renderCards();
+    }
+
+    // Toast Notification Helper
+    function showToast(message) {
+      const toast = document.createElement("div");
+      toast.className = "toast";
+      toast.innerHTML = `<span>✅</span><span>${message}</span>`;
+      toastContainer.appendChild(toast);
+      setTimeout(() => {
+        toast.style.opacity = "0";
+        toast.style.transform = "translateY(8px)";
+        toast.style.transition = "all 0.2s ease";
+        setTimeout(() => toast.remove(), 220);
+      }, 2200);
+    }
+
+    // Copy to Clipboard (with execCommand fallback for iFrame compatibility)
+    function copyContent(text, btnElement, label) {
+      const onSuccess = () => {
+        const originalHTML = btnElement.innerHTML;
+        btnElement.classList.add("copied");
+        btnElement.innerHTML = `<span>✓</span><span>Đã chép</span>`;
+        showToast(`Đã sao chép: ${label}`);
+        setTimeout(() => {
+          btnElement.classList.remove("copied");
+          btnElement.innerHTML = originalHTML;
+        }, 1600);
+      };
+
+      const fallbackCopy = () => {
+        const textarea = document.createElement("textarea");
+        textarea.value = text;
+        textarea.style.position = "fixed";
+        textarea.style.opacity = "0";
+        document.body.appendChild(textarea);
+        textarea.select();
+        try {
+          document.execCommand("copy");
+          onSuccess();
+        } catch (err) {
+          showToast("Không thể sao chép tự động, vui lòng bôi đen thủ công.");
+        }
+        document.body.removeChild(textarea);
+      };
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(onSuccess).catch(fallbackCopy);
+      } else {
+        fallbackCopy();
+      }
+    }
+
+    // Render Topic Filter Pills
+    function renderTopicPills() {
+      let relevantItems = KNOWLEDGE_BASE;
+      if (currentSubject === "saved") {
+        relevantItems = KNOWLEDGE_BASE.filter(item => savedIds.includes(item.id));
+      } else if (currentSubject !== "all") {
+        relevantItems = KNOWLEDGE_BASE.filter(item => item.subject === currentSubject);
+      }
+
+      const topics = ["all", ...new Set(relevantItems.map(item => item.topic))];
+      if (!topics.includes(currentTopic)) {
+        currentTopic = "all";
+      }
+
+      topicPills.innerHTML = "";
+      topics.forEach(topic => {
+        const btn = document.createElement("button");
+        btn.className = `topic-pill ${currentTopic === topic ? "active" : ""}`;
+        btn.textContent = topic === "all" ? "Tất cả chuyên đề" : topic;
+        btn.addEventListener("click", () => {
+          currentTopic = topic;
+          renderTopicPills();
+          renderCards();
+        });
+        topicPills.appendChild(btn);
+      });
+    }
+
+    // Escape HTML for code blocks
+    function escapeHTML(str) {
+      return str
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    // Render Bento Cards
+    function renderCards() {
+      const q = searchQuery.trim().toLowerCase();
+
+      const filtered = KNOWLEDGE_BASE.filter(item => {
+        const matchSubject =
+          currentSubject === "all" ||
+          (currentSubject === "saved" ? savedIds.includes(item.id) : item.subject === currentSubject);
+        const matchTopic = currentTopic === "all" || item.topic === currentTopic;
+        const matchSearch = !q ||
+          item.title.toLowerCase().includes(q) ||
+          item.topic.toLowerCase().includes(q) ||
+          (item.tip && item.tip.toLowerCase().includes(q)) ||
+          (item.note && item.note.toLowerCase().includes(q)) ||
+          (item.copyText && item.copyText.toLowerCase().includes(q));
+        return matchSubject && matchTopic && matchSearch;
+      });
+
+      resultCount.textContent = `Hiển thị ${filtered.length} / ${KNOWLEDGE_BASE.length} mục kiến thức`;
+      cardsGrid.innerHTML = "";
+
+      if (filtered.length === 0) {
+        const emptyMsg = currentSubject === "saved"
+          ? `<div class="empty-state"><h3>Chưa có mục nào được đánh dấu ôn tập</h3><p>Hãy bấm vào biểu tượng ngôi sao <strong>☆</strong> ở góc phải mỗi thẻ kiến thức để lưu lại những phần cần học kỹ nhé!</p></div>`
+          : `<div class="empty-state"><h3>Không tìm thấy nội dung phù hợp</h3><p>Thử tìm bằng từ khóa ngắn hơn (ví dụ: <strong>cosin</strong>, <strong>vectơ</strong>, <strong>list</strong>, <strong>html</strong>) hoặc chọn lại bộ lọc.</p></div>`;
+        cardsGrid.innerHTML = emptyMsg;
+        return;
+      }
+
+      filtered.forEach(item => {
+        const isSaved = savedIds.includes(item.id);
+        const card = document.createElement("article");
+        card.className = `card ${item.spanWide ? "span-wide" : ""} ${isSaved ? "bookmarked" : ""}`;
+
+        const badgeClass = item.subject === "math" ? "badge-math" : "badge-cs";
+        const subjectLabel = item.subject === "math" ? "Toán 10" : "Tin 10";
+
+        let bodyContent = "";
+        if (item.formulaDisplay) {
+          bodyContent = `<div class="math-display-box">${item.formulaDisplay}</div>`;
+        } else if (item.code) {
+          bodyContent = `
+            <div class="code-wrapper">
+              <div class="code-lang-bar">
+                <span>${item.lang || "code"}</span>
+                <span>Mẫu chuẩn</span>
+              </div>
+              <pre><code class="language-${item.lang || "python"}">${escapeHTML(item.code)}</code></pre>
+            </div>
+          `;
+        }
+
+        card.innerHTML = `
+          <div class="card-header">
+            <span class="badge ${badgeClass}">${subjectLabel} • ${item.topic}</span>
+            <div class="card-actions">
+              <button class="bookmark-btn ${isSaved ? "saved" : ""}" type="button" title="${isSaved ? "Bỏ đánh dấu ôn tập" : "Đánh dấu cần ôn tập"}">
+                ${isSaved ? "★" : "☆"}
+              </button>
+              <button class="copy-btn" type="button" title="Sao chép nội dung">
+                <span>📋</span><span>Sao chép</span>
+              </button>
+            </div>
+          </div>
+          <h2 class="card-title">${item.title}</h2>
+          ${item.tip ? `<div class="student-tip">💡 ${item.tip}</div>` : ""}
+          ${bodyContent}
+          ${item.note ? `<div class="card-note">${item.note}</div>` : ""}
+        `;
+
+        const bookmarkBtn = card.querySelector(".bookmark-btn");
+        bookmarkBtn.addEventListener("click", () => toggleBookmark(item.id, item.title));
+
+        const copyBtn = card.querySelector(".copy-btn");
+        copyBtn.addEventListener("click", () => copyContent(item.copyText, copyBtn, item.title));
+
+        cardsGrid.appendChild(card);
+      });
+
+      // Render KaTeX formulas
+      const renderMath = () => {
+        if (window.renderMathInElement) {
+          renderMathInElement(cardsGrid, {
+            delimiters: [
+              { left: "$$", right: "$$", display: true },
+              { left: "$", right: "$", display: false }
+            ],
+            throwOnError: false
+          });
+        } else {
+          setTimeout(renderMath, 100);
+        }
+      };
+      renderMath();
+
+      // Apply Syntax Highlighting
+      if (window.hljs) {
+        cardsGrid.querySelectorAll("pre code").forEach(block => {
+          hljs.highlightElement(block);
+        });
+      }
+    }
+
+    // Theme Switching (Light / Dark)
+    function applyTheme(theme) {
+      document.documentElement.setAttribute("data-theme", theme);
+      try {
+        localStorage.setItem("sotay-theme", theme);
+      } catch (e) {}
+      if (theme === "dark") {
+        themeIcon.textContent = "☀️";
+        themeLabel.textContent = "Chế độ sáng";
+        hljsLight.disabled = true;
+        hljsDark.disabled = false;
+      } else {
+        themeIcon.textContent = "🌙";
+        themeLabel.textContent = "Chế độ tối";
+        hljsLight.disabled = false;
+        hljsDark.disabled = true;
+      }
+    }
+
+    themeToggle.addEventListener("click", () => {
+      const current = document.documentElement.getAttribute("data-theme");
+      applyTheme(current === "dark" ? "light" : "dark");
+    });
+
+    // Subject Tab Events
+    subjectTabs.forEach(tab => {
+      tab.addEventListener("click", () => {
+        subjectTabs.forEach(t => t.classList.remove("active"));
+        tab.classList.add("active");
+        currentSubject = tab.dataset.subject;
+        currentTopic = "all";
+        renderTopicPills();
+        renderCards();
+      });
+    });
+
+    // Search Input Events
+    searchInput.addEventListener("input", (e) => {
+      searchQuery = e.target.value;
+      clearSearch.classList.toggle("visible", searchQuery.length > 0);
+      renderCards();
+    });
+
+    clearSearch.addEventListener("click", () => {
+      searchQuery = "";
+      searchInput.value = "";
+      clearSearch.classList.remove("visible");
+      searchInput.focus();
+      renderCards();
+    });
+
+    // Initialize App
+    window.addEventListener("load", () => {
+      let savedTheme = "light";
+      try {
+        savedTheme = localStorage.getItem("sotay-theme") || "light";
+      } catch (e) {}
+      applyTheme(savedTheme);
+      updateSavedCounter();
+      renderTopicPills();
+      renderCards();
+    });
+  </script>
+</body>
+</html>
